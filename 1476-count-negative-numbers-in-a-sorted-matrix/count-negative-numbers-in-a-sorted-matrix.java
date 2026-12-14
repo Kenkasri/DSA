@@ -10,8 +10,8 @@ for(int i = 0; i < grid.length; i++) {
 
         if(grid[i][j] < 0) {
 
-            count += grid[i].length - j;
-            break;
+            count +=1;
+           
         }
     }
 }
