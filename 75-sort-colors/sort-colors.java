@@ -1,25 +1,33 @@
 class Solution {
-  public void swap(int[]nums,int n1,int n2){
-    int temp = nums[n1];
-    nums[n1] = nums[n2];
-    nums[n2] = temp;
-  }
   
     public void sortColors(int[] nums) {
-       int low = 0;
-       int mid = 0;
-       int high = nums.length-1;
-       while(mid<=high){
-        if(nums[mid]==0){
-          swap(nums,mid,low);
-          mid++;
-          low++;
-        }else if(nums[mid]==1){
-                mid++;
-        }else{
-          swap(nums,mid,high);
-          high--;
-        }
-       }
+      
+     int a = 0;
+     int b = 0;
+     int c = 0;
+     for(int i = 0;i<nums.length;i++){
+      if(nums[i]==0){
+        a++;
+      }else if(nums[i]==1){
+        b++;
+      }else{
+        c++;
+      }
+     }
+     int index = 0;
+     for(int i = 0;i<a;i++){
+      nums[index]=0;
+      index++;
+     }
+     for(int i = 0;i<b;i++){
+      nums[index]=1;
+      index++;
+     }
+     for(int i = 0;i<c;i++){
+      nums[index] = 2;
+      index++;
+     }
+
+
     }
 }
