@@ -1,19 +1,18 @@
 class Solution {
+  public int sum(int num){
 
-    public int findSum(int num) {
-        if(num == 0) {
-            return 0;
-        }
+  if(num==0){
+    return num;
+  }
 
-        return num % 10 + findSum(num / 10);
-    }
 
+   return num%10 + sum(num/10);
+  }
     public int addDigits(int num) {
-
-        if(num < 10) {
+          if(num<10){
             return num;
-        }
+          }  
 
-        return addDigits(findSum(num));
+        return addDigits(sum(num));      
     }
 }
