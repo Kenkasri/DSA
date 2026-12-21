@@ -1,24 +1,23 @@
 class Solution {
-   public int binarySearch(int[] nums, int target, int low, int high) {
-
-        // Base condition
-        if (low > high) {
-            return -1;
-        }
-
-        int mid = low + (high - low) / 2;
-
-        if (nums[mid] == target) {
-            return mid;
-        }
-
-        if (target < nums[mid]) {
-            return binarySearch(nums, target, low, mid - 1);
-        }
-
-        return binarySearch(nums, target, mid + 1, high);
+   public int bs(int[]nums,int target,int l,int h){
+    if(l>h){
+      return -1;
     }
+
+     int m = (l+h)/2;
+      if(nums[m]==target){
+        return m;
+      }
+      if(nums[m]<target){
+      return  bs(nums,target,m+1,h);
+      }
+   return    bs(nums,target,l,m-1);
+   }
+  
     public int search(int[] nums, int target) {
-        return binarySearch(nums,target,0,nums.length-1);
+        
+     
+       return    bs(nums,target,0,nums.length-1);
+
     }
 }
